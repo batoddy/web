@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Ustalar İçin — Ustam{% endblock %}
+{% block content %}
+<section style="background:var(--surface-dark);color:white;">
+  <div class="container center" style="padding:80px 24px;">
+    <span class="usta-badge"><span class="star">★</span> Usta</span>
+    <h1 style="margin-top:20px;font-size:40px;">Ustam'da Kazan, Komisyon Verme</h1>
+    <p style="margin:16px auto 0;max-width:560px;color:var(--color-slate-300);">
+      Sınırsız iş fırsatına teklif ver, aynı anda birden fazla iş alabilirsin. Tek kısıtlama,
+      kabul ettiğin işlerin tarihlerinin çakışmaması. Ne kadar çok kazanırsan kazan, kesinti yok.
+    </p>
+    <div style="margin-top:32px;">
+      <a class="btn btn-primary btn-lg" href="{% url 'accounts:signup' %}?role=provider">Usta Olarak Katıl</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid-2">
+      {% for b in benefits %}
+      <div class="card">
+        <h3 style="font-size:18px;margin-bottom:8px;">{{ b.title }}</h3>
+        <p style="font-size:14px;color:var(--fg-2);">{{ b.desc }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-subtle">
+  <div class="container center" style="max-width:640px;">
+    <h2>Aynı Anda Birden Fazla İş Nasıl Çalışır?</h2>
+    <p style="color:var(--fg-2);">
+      Bir iş kabul etmen diğer ilanlara teklif vermeni engellemez. Kabul ettiğin işler Takvim
+      sekmende toplanır; sistem yalnızca tarihleri çakışan bir işi kabul etmeni engeller, böylece
+      aynı gün iki yere birden söz vermiş olmazsın.
+    </p>
+    <div style="margin-top:28px;">
+      <a class="btn btn-outline btn-lg" href="{% url 'accounts:signup' %}?role=provider">Ücretsiz Profil Oluştur</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load jobs_extras %}
+{% block title %}Hizmet Kategorilerim — Ustam{% endblock %}
+{% block content %}
+<div class="container" style="max-width:560px;padding-top:48px;padding-bottom:64px;">
+  <h1 style="font-size:24px;">Hizmet Kategorilerim</h1>
+  <p style="margin-top:6px;color:var(--fg-2);margin-bottom:12px;">
+    Hangi hizmetleri verdiğini seç, İş Fırsatları listende sadece bu kategorilerdeki ilanlar görünsün.
+  </p>
+  <p style="margin-bottom:24px;font-size:13px;">
+    <a href="{% url 'accounts:provider_areas' %}" style="color:var(--color-primary);font-weight:600;text-decoration:none;">Hizmet Bölgelerim →</a>
+  </p>
+
+  <form method="post" class="card" style="padding:20px;">
+    {% csrf_token %}
+    <div class="select-card-grid">
+      {% for checkbox in form.service_categories %}
+        <label class="select-card">
+          {{ checkbox.tag }}
+          <div class="select-card-icon">
+            {% category_icon category_icons|dict_get:checkbox.data.value size=20 %}
+          </div>
+          <span class="select-card-label">{{ checkbox.choice_label }}</span>
+        </label>
+      {% endfor %}
+    </div>
+    <p class="field-help" style="margin-top:16px;">Hiçbirini seçmezsen tüm kategorilerdeki ilanları görürsün.</p>
+    <button type="submit" class="btn btn-primary btn-full" style="margin-top:8px;">Kaydet</button>
+  </form>
+</div>
+{% endblock %}

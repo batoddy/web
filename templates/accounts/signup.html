@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Kayıt Ol — Ustam{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="card auth-card">
+    <h1>Ücretsiz Başla</h1>
+    <p class="subtitle">Usta bulmak ya da usta olarak katılmak için hesap oluştur.</p>
+
+    {% if form.non_field_errors %}
+      <div class="alert">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      <div class="field">
+        <label>Hesap türü</label>
+        <div class="role-choice">
+          {% for radio in form.role %}
+            <label>{{ radio.tag }} {{ radio.choice_label }}</label>
+          {% endfor %}
+        </div>
+        {% if form.role.errors %}<ul class="field-errors">{{ form.role.errors }}</ul>{% endif %}
+      </div>
+
+      <div style="display:flex;gap:12px;">
+        <div class="field" style="flex:1;">
+          <label for="{{ form.first_name.id_for_label }}">Ad</label>
+          {{ form.first_name }}
+          {% if form.first_name.errors %}<ul class="field-errors">{{ form.first_name.errors }}</ul>{% endif %}
+        </div>
+        <div class="field" style="flex:1;">
+          <label for="{{ form.last_name.id_for_label }}">Soyad</label>
+          {{ form.last_name }}
+          {% if form.last_name.errors %}<ul class="field-errors">{{ form.last_name.errors }}</ul>{% endif %}
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="{{ form.username.id_for_label }}">Kullanıcı adı</label>
+        {{ form.username }}
+        {% if form.username.errors %}<ul class="field-errors">{{ form.username.errors }}</ul>{% endif %}
+        <p class="field-help">Sadece giriş yaparken kullanılır, diğer kullanıcılara gösterilmez.</p>
+      </div>
+
+      <div class="field">
+        <label for="{{ form.email.id_for_label }}">E-posta</label>
+        {{ form.email }}
+        {% if form.email.errors %}<ul class="field-errors">{{ form.email.errors }}</ul>{% endif %}
+      </div>
+
+      <div class="field">
+        <label for="{{ form.phone.id_for_label }}">Telefon</label>
+        {{ form.phone }}
+        {% if form.phone.errors %}<ul class="field-errors">{{ form.phone.errors }}</ul>{% endif %}
+      </div>
+
+      <div class="field">
+        <label for="{{ form.password1.id_for_label }}">Şifre</label>
+        {{ form.password1 }}
+        <p class="field-help">En az 8 karakter olmalıdır.</p>
+        {% if form.password1.errors %}<ul class="field-errors">{{ form.password1.errors }}</ul>{% endif %}
+      </div>
+
+      <div class="field">
+        <label for="{{ form.password2.id_for_label }}">Şifre (tekrar)</label>
+        {{ form.password2 }}
+        {% if form.password2.errors %}<ul class="field-errors">{{ form.password2.errors }}</ul>{% endif %}
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full">Hesap Oluştur</button>
+    </form>
+
+    <p class="auth-switch">Zaten hesabın var mı? <a href="{% url 'accounts:login' %}">Giriş Yap</a></p>
+  </div>
+</div>
+{% endblock %}

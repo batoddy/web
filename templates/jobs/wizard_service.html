@@ -1,0 +1,16 @@
+{% extends "jobs/wizard_base.html" %}
+{% block title %}İlan Ver — İşlem Detayı — Ustam{% endblock %}
+{% block wizard_content %}
+<h1 style="font-size:20px;font-weight:800;">{{ subcategory.label }} — İşlem Detayı</h1>
+<p style="font-size:14px;color:var(--fg-2);margin-top:6px;margin-bottom:20px;">Tam olarak ne yapılması gerekiyor?</p>
+
+<form method="post">
+  {% csrf_token %}
+  {% for service in subcategory.services %}
+    <button type="submit" name="service" value="{{ service }}" class="list-row">
+      {{ service }}
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  {% endfor %}
+</form>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load jobs_extras %}
+{% block content %}
+<div class="container" style="padding-top:40px;padding-bottom:64px;max-width:820px;">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+    <span style="font-size:13px;color:var(--fg-2);">Merhaba, {{ user.display_name }}</span>
+    <span class="role-badge role-badge-customer">Müşteri</span>
+  </div>
+  <h1 style="font-size:28px;font-weight:800;letter-spacing:-0.01em;margin-bottom:20px;">Ne yaptırmak istiyorsun?</h1>
+
+  <a href="{% url 'jobs:wizard_category' %}" class="btn btn-primary btn-full" style="padding:16px;justify-content:flex-start;gap:12px;margin-bottom:24px;">
+    <span style="font-size:20px;">+</span>
+    <span style="text-align:left;">
+      <span style="display:block;font-weight:800;">Yeni İş İlanı Oluştur</span>
+      <span style="display:block;font-size:12px;font-weight:500;opacity:0.85;">Ortalama 14 dk içinde teklif al</span>
+    </span>
+  </a>
+
+  {% if active_job %}
+    <a href="{% url 'jobs:job_detail' active_job.pk %}" class="card" style="display:block;text-decoration:none;background:var(--color-slate-900);border:none;margin-bottom:24px;">
+      <div style="font-size:11px;font-weight:800;color:var(--color-primary-light);text-transform:uppercase;letter-spacing:0.04em;">Devam Eden İş</div>
+      <div style="font-size:17px;font-weight:700;color:white;margin-top:4px;">{{ active_job.title }}</div>
+      <div style="font-size:13px;color:var(--color-slate-300);margin-top:2px;">Usta: {{ active_job.provider.display_name }}</div>
+      <div class="btn btn-primary btn-full" style="margin-top:14px;">İşe Git →</div>
+    </a>
+  {% endif %}
+
+  <h2 style="font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--fg-2);margin-bottom:12px;">Kategoriler</h2>
+  <div class="cat-grid" style="margin-bottom:32px;">
+    {% for cat in categories %}
+      <a href="{% url 'jobs:wizard_category' %}" class="cat-card" style="text-decoration:none;">
+        {% if cat.popular %}<span class="cat-ribbon">Popüler</span>{% endif %}
+        <div class="cat-icon" style="background:{{ cat.icon_bg }};color:{{ cat.icon_color }};">
+          {% category_icon cat.icon size=24 color=cat.icon_color %}
+        </div>
+        <div class="cat-label">{{ cat.label }}</div>
+        <div class="cat-tagline">{{ cat.tagline }}</div>
+      </a>
+    {% endfor %}
+  </div>
+
+  <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px;">
+    <h2 style="font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--fg-2);">Son İlanların</h2>
+    <a href="{% url 'jobs:job_list_mine' %}" style="font-size:13px;color:var(--color-primary);font-weight:700;text-decoration:none;">Tümünü Gör →</a>
+  </div>
+
+  {% if not recent_jobs %}
+    <div class="card center" style="padding:32px;color:var(--fg-2);">
+      <div style="font-size:28px;">📝</div>
+      <p style="margin-top:8px;">Henüz ilanın yok. Yukarıdan ilk ilanını oluştur.</p>
+    </div>
+  {% else %}
+    <div class="stack" style="gap:10px;">
+      {% for job in recent_jobs %}
+        <a href="{% url 'jobs:job_detail' job.pk %}" class="card" style="text-decoration:none;color:inherit;display:flex;justify-content:space-between;align-items:center;{% if job.status == 'open' and job.proposal_count > 0 %}border-left:4px solid var(--color-primary);{% endif %}">
+          <div>
+            <div style="font-size:11px;color:var(--fg-3);text-transform:uppercase;letter-spacing:0.03em;">{{ job.get_category_display }}</div>
+            <div style="font-weight:600;margin-top:2px;">{{ job.title }}</div>
+          </div>
+          {% if job.status == "open" and job.proposal_count > 0 %}
+            <span class="badge badge-proposal" style="white-space:nowrap;">{{ job.proposal_count }} Yeni Teklif</span>
+          {% else %}
+            <span class="badge badge-{{ job.status|job_status_color }}">{{ job.get_status_display|upper }}</span>
+          {% endif %}
+        </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Güvenlik — Ustam{% endblock %}
+{% block content %}
+<div class="container" style="max-width:560px;padding-top:48px;padding-bottom:64px;">
+  <h1 style="font-size:22px;margin-bottom:20px;">Güvenlik</h1>
+
+  <div class="card" style="margin-bottom:20px;">
+    <h3 style="font-size:15px;">Şifre</h3>
+    <p style="font-size:13px;color:var(--fg-2);margin-top:6px;">Hesabına giriş yaparken kullandığın şifreyi değiştir.</p>
+    <a href="{% url 'accounts:password_change' %}" class="btn btn-outline btn-sm" style="margin-top:12px;display:inline-flex;">Şifre Değiştir</a>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="font-size:15px;">Aktif Oturumlar</h3>
+      {% if sessions|length > 1 %}
+        <form method="post" action="{% url 'accounts:logout_other_sessions' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-ghost btn-sm">Diğerlerini Kapat</button>
+        </form>
+      {% endif %}
+    </div>
+    <div class="stack" style="gap:8px;margin-top:12px;">
+      {% for s in sessions %}
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--border-subtle);">
+          <div style="font-size:13px;color:var(--fg-2);">
+            {% if s.is_current %}Bu cihaz{% else %}Diğer oturum{% endif %} · {{ s.expire_date|date:"d M, H:i" }}'e kadar aktif
+          </div>
+          {% if s.is_current %}<span class="badge badge-active">ŞU AN</span>{% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

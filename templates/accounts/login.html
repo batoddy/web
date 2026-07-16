@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Giriş Yap — Ustam{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="card auth-card">
+    <h1 style="text-align:center;">Giriş Yap</h1>
+
+    {% if form.non_field_errors %}
+      <div class="alert" style="margin-top:16px;">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <form method="post" novalidate style="margin-top:24px;">
+      {% csrf_token %}
+
+      <div class="field">
+        <label for="{{ form.username.id_for_label }}">E-posta</label>
+        {{ form.username }}
+        {% if form.username.errors %}<ul class="field-errors">{{ form.username.errors }}</ul>{% endif %}
+      </div>
+
+      <div class="field">
+        <label for="{{ form.password.id_for_label }}">Şifre</label>
+        {{ form.password }}
+        {% if form.password.errors %}<ul class="field-errors">{{ form.password.errors }}</ul>{% endif %}
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full">Giriş Yap</button>
+    </form>
+
+    <p class="auth-switch">Hesabın yok mu? <a href="{% url 'accounts:signup' %}">Kayıt Ol</a></p>
+  </div>
+</div>
+{% endblock %}

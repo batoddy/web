@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% load jobs_extras %}
+{% block title %}Takvim — Ustam{% endblock %}
+{% block content %}
+<div class="container" style="padding-top:48px;padding-bottom:64px;max-width:820px;">
+  <h1 style="font-size:28px;margin-bottom:20px;">Takvim</h1>
+
+  <div class="cal-nav">
+    {% if view == "month" %}
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="?view=month&month={{ prev_month }}" class="drp-nav-btn" style="text-decoration:none;">‹</a>
+        <span class="drp-month-label">{{ month_label }}</span>
+        <a href="?view=month&month={{ next_month }}" class="drp-nav-btn" style="text-decoration:none;">›</a>
+      </div>
+    {% else %}
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="?view=week&day={{ prev_week }}" class="drp-nav-btn" style="text-decoration:none;">‹</a>
+        <span class="drp-month-label">{{ month_label }}</span>
+        <a href="?view=week&day={{ next_week }}" class="drp-nav-btn" style="text-decoration:none;">›</a>
+      </div>
+    {% endif %}
+    <div class="cal-toggle">
+      <a href="?view=month" class="{% if view == 'month' %}is-active{% endif %}">Bu Ay</a>
+      <a href="?view=week" class="{% if view == 'week' %}is-active{% endif %}">Bu Hafta</a>
+    </div>
+  </div>
+
+  {% if view == "month" %}
+    <div class="cal-grid" style="margin-bottom:8px;">
+      <div class="cal-weekday">Pt</div>
+      <div class="cal-weekday">Sa</div>
+      <div class="cal-weekday">Ça</div>
+      <div class="cal-weekday">Pe</div>
+      <div class="cal-weekday">Cu</div>
+      <div class="cal-weekday">Ct</div>
+      <div class="cal-weekday">Pz</div>
+    </div>
+    {% for week in month_weeks %}
+      <div class="cal-grid" style="margin-bottom:4px;">
+        {% for day in week %}
+          <div class="cal-day {% if not day.in_month %}out-month{% endif %} {% if day.is_today %}is-today{% endif %}">
+            <div class="cal-day-num">{{ day.date.day }}</div>
+            {% for job in day.jobs|slice:":2" %}
+              <div style="font-size:10px;color:var(--fg-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                <span class="cal-day-dot"></span>{{ job.title }}
+              </div>
+            {% endfor %}
+            {% if day.jobs|length > 2 %}
+              <div style="font-size:10px;color:var(--fg-3);">+{{ day.jobs|length|add:"-2" }} daha</div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="stack" style="gap:10px;">
+      {% for day in week_days %}
+        <div class="cal-week-card {% if day.is_today %}is-today{% endif %}">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:14px;">{{ day.date|date:"l, d M" }}</strong>
+          </div>
+          {% if not day.jobs %}
+            <p style="font-size:13px;color:var(--fg-3);">İş yok.</p>
+          {% else %}
+            {% for job in day.jobs %}
+              <a href="{% url 'jobs:job_detail' job.pk %}" style="display:block;text-decoration:none;color:inherit;font-size:13px;padding:6px 0;border-top:1px solid var(--border-default);">
+                <strong>{{ job.title }}</strong> — {{ job.get_status_display }}
+              </a>
+            {% endfor %}
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if undated_jobs %}
+    <h2 style="font-size:16px;margin-top:32px;margin-bottom:4px;">Tarihi Belirtilmemiş Aktif İşler</h2>
+    <p style="font-size:12px;color:var(--fg-3);margin-bottom:12px;">Bu işlerde müşteri belirli bir gün seçmemiş, doğrudan müşteriyle iletişime geç.</p>
+    <div class="stack" style="gap:10px;margin-bottom:8px;">
+      {% for job in undated_jobs %}
+        <a href="{% url 'jobs:job_detail' job.pk %}" class="card" style="text-decoration:none;color:inherit;display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-weight:600;">{{ job.title }}</div>
+            <div style="font-size:12px;color:var(--fg-3);">{{ job.customer.display_name }}</div>
+          </div>
+          <span class="badge badge-{{ job.status|job_status_color }}">{{ job.get_status_display|upper }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <h2 style="font-size:16px;margin-top:32px;margin-bottom:12px;">Yaklaşan İşler</h2>
+  {% if not agenda %}
+    <div class="card center" style="padding:32px;color:var(--fg-2);">Yaklaşan bir işin yok.</div>
+  {% else %}
+    <div class="card" style="padding:0 20px;">
+      {% for entry in agenda %}
+        {% for job in entry.jobs %}
+          <a href="{% url 'jobs:job_detail' job.pk %}" class="cal-agenda-item" style="text-decoration:none;color:inherit;">
+            <div class="cal-agenda-date">{{ entry.date|iso_date }}</div>
+            <div>
+              <div style="font-weight:600;font-size:14px;">{{ job.title }}</div>
+              <div style="font-size:12px;color:var(--fg-3);">{{ job.customer.display_name }} · {{ job.get_status_display }}</div>
+            </div>
+          </a>
+        {% endfor %}
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

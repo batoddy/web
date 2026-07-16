@@ -1,0 +1,29 @@
+{% extends "jobs/wizard_base.html" %}
+{% load jobs_extras %}
+{% block title %}İlan Ver — Kategori Seç — Ustam{% endblock %}
+{% block wizard_content %}
+<span class="trust-pill">★ 3.300+ Doğrulanmış Usta</span>
+<h1 style="font-size:24px;font-weight:800;margin-top:14px;">Hangi hizmete ihtiyacın var?</h1>
+<p style="font-size:14px;color:var(--fg-2);margin-top:6px;">Bir kategori seç, dakikalar içinde ustalardan teklifler gelmeye başlasın.</p>
+
+<form method="post">
+  {% csrf_token %}
+  <div class="cat-grid">
+    {% for cat in categories %}
+    <button type="submit" name="cat" value="{{ cat.id }}" class="cat-card">
+      {% if cat.popular %}<span class="cat-ribbon">Popüler</span>{% endif %}
+      <div class="cat-icon" style="background:{{ cat.icon_bg }};color:{{ cat.icon_color }};">
+        {% category_icon cat.icon size=24 color=cat.icon_color %}
+      </div>
+      <div class="cat-label">{{ cat.label }}</div>
+      <div class="cat-tagline">{{ cat.tagline }}</div>
+      <div class="cat-trust-line"><span class="dot"></span>{{ cat.pro_count }} aktif usta</div>
+    </button>
+    {% endfor %}
+  </div>
+</form>
+
+<div class="trust-footer">
+  <span>✅</span> Güvenli ve şeffaf: kimliği doğrulanmış ustalar, korumalı ödeme.
+</div>
+{% endblock %}

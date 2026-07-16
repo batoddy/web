@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}İş Fırsatları — Ustam{% endblock %}
+{% block content %}
+<div class="container" style="padding-top:48px;padding-bottom:64px;max-width:760px;">
+  <h1 style="font-size:28px;">İş Fırsatları</h1>
+  <p style="margin-top:6px;color:var(--fg-2);margin-bottom:20px;">Bölgendeki açık işlere göz at, teklifini gönder.</p>
+
+  {% if not jobs %}
+    <div class="card center" style="padding:40px;color:var(--fg-2);margin-top:24px;">Şu anda açık iş bulunmuyor.</div>
+  {% endif %}
+
+  <div class="stack" style="gap:12px;margin-top:24px;">
+    {% for job in jobs %}
+      <a href="{% url 'jobs:job_detail' job.pk %}" class="card" style="text-decoration:none;color:inherit;display:block;">
+        <div style="display:flex;justify-content:space-between;align-items:start;">
+          <div style="font-weight:600;">{{ job.title }}</div>
+          <span class="badge badge-slate">{{ job.get_category_display|upper }}</span>
+        </div>
+        <div style="font-size:13px;color:var(--fg-2);margin-top:4px;">{{ job.location|default:"Konum belirtilmedi" }}</div>
+        <p style="font-size:14px;color:var(--fg-2);margin-top:8px;">{{ job.description|truncatewords:24 }}</p>
+      </a>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

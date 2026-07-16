@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Değerlendir — Ustam{% endblock %}
+{% block content %}
+<div class="container center" style="max-width:420px;padding-top:56px;padding-bottom:64px;">
+  <div class="success-check" style="background:var(--color-success-light);color:var(--color-success);width:72px;height:72px;">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+  </div>
+  <h1 style="font-size:22px;font-weight:800;">İş Tamamlandı!</h1>
+  <p style="margin-top:8px;color:var(--fg-2);font-size:14px;">Ustanızı değerlendirmek ister misiniz?</p>
+
+  <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:20px;">
+    <span class="usta-badge"><span class="star">★</span> {{ job.provider.display_name }}</span>
+  </div>
+
+  <form method="post" style="margin-top:24px;text-align:left;">
+    {% csrf_token %}
+
+    <div class="star-rating">
+      {% for radio in form.score %}
+        {{ radio.tag }}
+        <label for="{{ radio.id_for_label }}">★</label>
+      {% endfor %}
+    </div>
+
+    <div class="field" style="margin-top:12px;">
+      {{ form.comment }}
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-full">Değerlendirmeyi Gönder</button>
+  </form>
+</div>
+{% endblock %}

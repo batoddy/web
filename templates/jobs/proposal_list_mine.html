@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load jobs_extras %}
+{% block title %}Tekliflerim — Ustam{% endblock %}
+{% block content %}
+<div class="container" style="padding-top:48px;padding-bottom:64px;max-width:760px;">
+  <h1 style="font-size:28px;margin-bottom:8px;">Tekliflerim</h1>
+  <p style="color:var(--fg-2);margin-bottom:24px;">Kabul edilen bir teklif, aynı ilana gelen diğer teklifleri reddeder.</p>
+
+  {% if not proposals %}
+    <div class="card center" style="padding:40px;color:var(--fg-2);">Henüz bir teklif göndermedin.</div>
+  {% endif %}
+
+  <div class="stack" style="gap:12px;">
+    {% for p in proposals %}
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:start;">
+          <div>
+            <a href="{% url 'jobs:job_detail' p.job.pk %}" style="font-weight:600;text-decoration:none;color:inherit;">{{ p.job.title }}</a>
+            <div style="font-size:13px;color:var(--fg-2);margin-top:2px;">₺{{ p.price }}</div>
+          </div>
+          <span class="badge badge-{{ p.status|proposal_status_color }}">{{ p.get_status_display|upper }}</span>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,99 @@
+{% load static %}<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Ustam — Güvenilir Ustayı Anında Bulun{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/components.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="{% url 'marketing:home' %}">
+        <img src="{% static 'brand/logo.svg' %}" alt="Ustam">
+      </a>
+      <nav class="site-nav">
+        {% if user.is_authenticated and user.is_customer %}
+          <a href="{% url 'jobs:job_list_mine' %}">İlanlarım</a>
+          <a href="{% url 'jobs:wizard_category' %}">İlan Ver</a>
+        {% elif user.is_authenticated and user.is_provider %}
+          <a href="{% url 'jobs:job_list_open' %}">İş Fırsatları</a>
+          <a href="{% url 'jobs:proposal_list_mine' %}">Tekliflerim</a>
+          <a href="{% url 'jobs:provider_calendar' %}">Takvim</a>
+        {% else %}
+          <a href="{% url 'marketing:nasil_calisir' %}">Nasıl Çalışır</a>
+          <a href="{% url 'marketing:ustalar_icin' %}">Ustalar İçin</a>
+        {% endif %}
+        <a href="{% url 'marketing:iletisim' %}">İletişim</a>
+      </nav>
+      <div class="header-actions">
+        {% if user.is_authenticated %}
+          <a href="{% url 'accounts:profile' %}" style="font-size:14px;color:var(--fg-2);text-decoration:none;display:inline-flex;align-items:center;">Merhaba, {{ user.username }}<span class="role-badge {% if user.is_customer %}role-badge-customer{% else %}role-badge-provider{% endif %}">{% if user.is_customer %}Müşteri{% else %}Usta{% endif %}</span></a>
+          <form method="post" action="{% url 'accounts:logout' %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-ghost btn-sm">Çıkış Yap</button>
+          </form>
+        {% else %}
+          <a class="btn btn-ghost btn-sm" href="{% url 'accounts:login' %}">Giriş Yap</a>
+          <a class="btn btn-primary btn-sm" href="{% url 'accounts:signup' %}">Ücretsiz Başla</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  {% if messages %}
+    <div class="container" style="padding-top:16px;">
+      {% for message in messages %}
+        {% if message.tags == "success" %}
+          <div class="alert" style="background:var(--color-success-subtle);color:var(--color-success-dark);border-color:var(--color-success-light);">{{ message }}</div>
+        {% elif message.tags == "info" %}
+          <div class="alert" style="background:var(--color-info-subtle);color:var(--color-info-dark);border-color:var(--color-info-light);">{{ message }}</div>
+        {% else %}
+          <div class="alert">{{ message }}</div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <img src="{% static 'brand/logo.svg' %}" alt="Ustam" style="height:24px;">
+        <p style="margin-top:14px;font-size:14px;color:var(--fg-2);max-width:280px;">
+          Güvenilir ustayı anında bulun. Komisyonsuz, şeffaf, hızlı.
+        </p>
+      </div>
+      <div>
+        <h4>Ustam</h4>
+        <ul>
+          <li><a href="{% url 'marketing:nasil_calisir' %}">Nasıl Çalışır</a></li>
+          <li><a href="{% url 'marketing:ustalar_icin' %}">Ustalar İçin</a></li>
+          <li><a href="{% url 'marketing:iletisim' %}">İletişim</a></li>
+        </ul>
+      </div>
+      {% if not user.is_authenticated %}
+      <div>
+        <h4>Hesap</h4>
+        <ul>
+          <li><a href="{% url 'accounts:signup' %}">Kayıt Ol</a></li>
+          <li><a href="{% url 'accounts:login' %}">Giriş Yap</a></li>
+        </ul>
+      </div>
+      {% endif %}
+      <div>
+        <h4>Yasal</h4>
+        <ul>
+          <li><span class="muted">Kullanım Koşulları</span></li>
+          <li><span class="muted">Gizlilik Politikası</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© {% now "Y" %} Ustam. Tüm hakları saklıdır.</div>
+  </footer>
+</body>
+</html>

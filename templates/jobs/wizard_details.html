@@ -1,0 +1,34 @@
+{% extends "jobs/wizard_base.html" %}
+{% load static %}
+{% block title %}İlan Ver — İlan Bilgileri — Ustam{% endblock %}
+{% block wizard_content %}
+<h1 style="font-size:20px;font-weight:800;margin-bottom:20px;">İlan Bilgileri</h1>
+
+<form method="post">
+  {% csrf_token %}
+
+  <div class="field">
+    <label for="{{ form.title.id_for_label }}">Başlık</label>
+    {{ form.title }}
+    {% if form.title.errors %}<ul class="field-errors">{{ form.title.errors }}</ul>{% endif %}
+  </div>
+
+  <div class="field">
+    <label for="{{ form.description.id_for_label }}">Açıklama</label>
+    {{ form.description }}
+    {% if form.description.errors %}<ul class="field-errors">{{ form.description.errors }}</ul>{% endif %}
+  </div>
+
+  <div class="photo-upload">+ Kapama/Kırık vs. Fotoğrafı Ekle (Temsili)</div>
+
+  <div class="field">
+    <label>Hangi günler müsaitsin?</label>
+    <div class="date-multiselect" data-dates-input="{{ form.available_dates.id_for_label }}"></div>
+    {{ form.available_dates }}
+    {% if form.available_dates.errors %}<ul class="field-errors">{{ form.available_dates.errors }}</ul>{% endif %}
+  </div>
+
+  <button type="submit" class="btn btn-primary btn-full">Devam Et</button>
+</form>
+<script src="{% static 'js/date_multiselect.js' %}"></script>
+{% endblock %}

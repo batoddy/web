@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Bize Ulaş — Ustam{% endblock %}
+{% block content %}
+<div class="container" style="max-width:680px;padding-top:64px;padding-bottom:64px;">
+  <div class="center">
+    <h1 style="font-size:36px;">Bize Ulaş</h1>
+    <p style="margin-top:12px;color:var(--fg-2);">
+      Bir sorun mu var, yoksa sadece merhaba mı demek istiyorsun? Aşağıdaki kanallardan bize ulaşabilirsin.
+    </p>
+  </div>
+  <div class="grid grid-3 contact-grid" style="margin-top:40px;">
+    {% for c in channels %}
+    <div class="card">
+      <div style="font-size:14px;font-weight:600;">{{ c.label }}</div>
+      <div style="margin-top:4px;font-size:14px;color:var(--fg-2);">{{ c.value }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

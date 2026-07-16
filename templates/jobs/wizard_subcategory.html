@@ -1,0 +1,20 @@
+{% extends "jobs/wizard_base.html" %}
+{% block title %}İlan Ver — Hizmet Türü — Ustam{% endblock %}
+{% block wizard_content %}
+<h1 style="font-size:20px;font-weight:800;">{{ category.label }} — Hizmet Türü</h1>
+<p style="font-size:14px;color:var(--fg-2);margin-top:6px;margin-bottom:20px;">Aradığın hizmete en yakın olanı seç.</p>
+
+<form method="post">
+  {% csrf_token %}
+  {% for sub in category.subs %}
+    <button type="submit" name="sub_index" value="{{ forloop.counter0 }}" class="list-row">
+      {{ sub.label }}
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  {% endfor %}
+  <button type="submit" name="sub_index" value="other" class="list-row" style="color:var(--fg-2);">
+    Diğer (farklı bir konu)
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+</form>
+{% endblock %}

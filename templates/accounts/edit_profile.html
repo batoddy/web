@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Profili Düzenle — Ustam{% endblock %}
+{% block content %}
+<div class="container" style="max-width:480px;padding-top:48px;padding-bottom:64px;">
+  <h1 style="font-size:22px;margin-bottom:20px;">Profili Düzenle</h1>
+
+  <form method="post" class="card" style="padding:20px;">
+    {% csrf_token %}
+    <div style="display:flex;gap:12px;">
+      <div class="field" style="flex:1;">
+        <label for="{{ form.first_name.id_for_label }}">Ad</label>
+        {{ form.first_name }}
+      </div>
+      <div class="field" style="flex:1;">
+        <label for="{{ form.last_name.id_for_label }}">Soyad</label>
+        {{ form.last_name }}
+      </div>
+    </div>
+    <div class="field">
+      <label for="{{ form.email.id_for_label }}">E-posta</label>
+      {{ form.email }}
+      {% if form.email.errors %}<ul class="field-errors">{{ form.email.errors }}</ul>{% endif %}
+    </div>
+    <div class="field">
+      <label for="{{ form.phone.id_for_label }}">Telefon</label>
+      {{ form.phone }}
+    </div>
+    <button type="submit" class="btn btn-primary btn-full">Kaydet</button>
+  </form>
+
+  <div class="card" style="margin-top:20px;border-color:var(--color-error-light);">
+    <h3 style="font-size:14px;color:var(--color-error-dark);">Tehlikeli Bölge</h3>
+    <p style="font-size:13px;color:var(--fg-2);margin-top:6px;">Hesabını sildiğinde tüm ilanların, tekliflerin ve mesajların kalıcı olarak silinir.</p>
+    <a href="{% url 'accounts:delete_account' %}" class="btn btn-danger btn-sm" style="margin-top:12px;display:inline-flex;">Hesabı Sil</a>
+  </div>
+</div>
+{% endblock %}

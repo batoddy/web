@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{% if address %}Adresi Düzenle{% else %}Yeni Adres{% endif %} — Ustam{% endblock %}
+{% block content %}
+<div class="container" style="max-width:480px;padding-top:48px;padding-bottom:64px;">
+  <h1 style="font-size:22px;margin-bottom:20px;">{% if address %}Adresi Düzenle{% else %}Yeni Adres{% endif %}</h1>
+
+  <form method="post" class="card" style="padding:20px;">
+    {% csrf_token %}
+    <div class="field">
+      <label>Etiket</label>
+      <div class="pill-toggle-group">
+        {% for radio in form.label %}
+          <label class="pill-toggle">{{ radio.tag }} {{ radio.choice_label }}</label>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="field">
+      <label for="{{ form.district.id_for_label }}">İlçe</label>
+      {{ form.district }}
+    </div>
+    <div class="field">
+      <label for="{{ form.neighborhood.id_for_label }}">Mahalle</label>
+      {{ form.neighborhood }}
+    </div>
+    <div style="display:flex;gap:12px;">
+      <div class="field" style="flex:2;">
+        <label for="{{ form.street.id_for_label }}">Sokak / Cadde</label>
+        {{ form.street }}
+      </div>
+      <div class="field" style="flex:1;">
+        <label for="{{ form.building_no.id_for_label }}">Bina No</label>
+        {{ form.building_no }}
+      </div>
+      <div class="field" style="flex:1;">
+        <label for="{{ form.apartment_no.id_for_label }}">Daire No</label>
+        {{ form.apartment_no }}
+      </div>
+    </div>
+    <label style="display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:16px;">
+      {{ form.is_default }} Varsayılan adresim olsun
+    </label>
+    <button type="submit" class="btn btn-primary btn-full">Kaydet</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}İlanın Yayınlandı — Ustam{% endblock %}
+{% block content %}
+<div class="container center" style="max-width:420px;padding-top:72px;padding-bottom:72px;">
+  <div class="success-check">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+  </div>
+  <h1 style="font-size:24px;font-weight:800;margin-bottom:16px;">Harika! 🎉</h1>
+  <p style="font-size:15px;color:var(--fg-2);line-height:1.5;margin-bottom:32px;">
+    "{{ job.title }}" ilanın yayınlandı ve ustalara iletildi. Ortalama 14 dakika içinde teklifler gelmeye başlar.
+  </p>
+  <a class="btn btn-primary btn-full" href="{% url 'jobs:job_detail' job.pk %}">İlanımı Gör</a>
+</div>
+{% endblock %}

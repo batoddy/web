@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static jobs_extras %}
+{% block title %}Hizmet Bölgelerim — Ustam{% endblock %}
+{% block content %}
+<div class="container" style="max-width:720px;padding-top:48px;padding-bottom:64px;" id="service-areas-app">
+  <h1 style="font-size:24px;">Hizmet Bölgelerim</h1>
+  <p style="margin-top:6px;color:var(--fg-2);margin-bottom:12px;">
+    Haritadan hizmet vermek istediğin ilçelere tıkla. İstersen altında çıkan mahalleleri de seçerek daralt —
+    hiç mahalle seçmezsen o ilçenin tamamında hizmet veriyor sayılırsın.
+  </p>
+  <p style="margin-bottom:20px;font-size:13px;">
+    <a href="{% url 'accounts:provider_categories' %}" style="color:var(--color-primary);font-weight:600;text-decoration:none;">← Hizmet Kategorilerim</a>
+  </p>
+
+  {{ service_areas|json_script:"initial-service-areas" }}
+
+  <div class="map-wrap">
+    {% inline_svg "svg/istanbul_districts.svg" %}
+  </div>
+
+  <form method="post" style="margin-top:20px;">
+    {% csrf_token %}
+    <input type="hidden" name="service_areas_json" id="service-areas-json" value="">
+
+    {% for district in districts %}
+      {% with district_neighborhoods=neighborhoods|dict_get:district %}
+        {% if district_neighborhoods %}
+          <div class="district-block" data-district="{{ district }}" style="display:none;">
+            <h4><span class="swatch"></span>{{ district }}</h4>
+            <div class="neighborhood-chips">
+              {% for n in district_neighborhoods %}
+                <span class="neighborhood-chip" data-district="{{ district }}" data-name="{{ n }}">{{ n }}</span>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+      {% endwith %}
+    {% endfor %}
+
+    <button type="submit" class="btn btn-primary btn-full" style="margin-top:20px;">Kaydet</button>
+  </form>
+</div>
+<script src="{% static 'js/service_areas.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="wizard-shell">
+  <div class="wizard-header">
+    <div class="wizard-header-row">
+      <a href="{{ back_url }}" class="wizard-back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <div class="wizard-progress-track">
+        <div class="wizard-progress-fill" style="width:{% widthratio step 5 100 %}%;"></div>
+      </div>
+      <div class="wizard-step-count"><strong>{{ step }}</strong><span>/5</span></div>
+    </div>
+    <div class="wizard-step-row">
+      <span class="wizard-step-eyebrow">Adım {{ step }}</span>
+      <span class="wizard-step-label">{{ step_label }}</span>
+    </div>
+  </div>
+  <div class="wizard-body">
+    {% block wizard_content %}{% endblock %}
+  </div>
+</div>
+{% endblock %}

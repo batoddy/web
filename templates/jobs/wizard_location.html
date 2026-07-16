@@ -1,0 +1,41 @@
+{% extends "jobs/wizard_base.html" %}
+{% block title %}İlan Ver — Konum — Ustam{% endblock %}
+{% block wizard_content %}
+<h1 style="font-size:20px;font-weight:800;margin-bottom:20px;">İşin Nerede Yapılacak?</h1>
+
+<form method="post">
+  {% csrf_token %}
+
+  {% if addresses %}
+    <div class="field">
+      <label>Kayıtlı Adreslerim</label>
+      <div class="stack" style="gap:8px;">
+        {% for radio in form.saved_address %}
+          <label class="select-card" style="flex-direction:row;justify-content:flex-start;text-align:left;padding:12px 14px;gap:10px;">
+            {{ radio.tag }}
+            <span style="font-size:14px;font-weight:600;">{{ radio.choice_label }}</span>
+          </label>
+        {% endfor %}
+      </div>
+      {% if form.saved_address.errors %}<ul class="field-errors">{{ form.saved_address.errors }}</ul>{% endif %}
+    </div>
+    <div class="field">
+      <label for="{{ form.custom_location.id_for_label }}">Ya da farklı bir adres gir</label>
+      {{ form.custom_location }}
+    </div>
+  {% else %}
+    <div class="field">
+      <label for="{{ form.custom_location.id_for_label }}">Adres / Bölge</label>
+      {{ form.custom_location }}
+    </div>
+  {% endif %}
+
+  {% if form.non_field_errors %}<ul class="field-errors">{{ form.non_field_errors }}</ul>{% endif %}
+
+  <p style="font-size:13px;margin-bottom:16px;">
+    <a href="{% url 'accounts:address_create' %}" style="color:var(--color-primary);font-weight:600;text-decoration:none;">+ Yeni Adres Ekle</a>
+  </p>
+
+  <button type="submit" class="btn btn-primary btn-full">İlanı Yayınla</button>
+</form>
+{% endblock %}

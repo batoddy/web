@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Adreslerim — Ustam{% endblock %}
+{% block content %}
+<div class="container" style="max-width:560px;padding-top:48px;padding-bottom:64px;">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+    <h1 style="font-size:22px;">Adreslerim</h1>
+    <a href="{% url 'accounts:address_create' %}" class="btn btn-primary btn-sm">+ Yeni Adres</a>
+  </div>
+
+  {% if not addresses %}
+    <div class="card center" style="padding:32px;color:var(--fg-2);">Henüz kayıtlı bir adresin yok.</div>
+  {% endif %}
+
+  <div class="stack" style="gap:12px;">
+    {% for a in addresses %}
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:start;">
+          <div>
+            <span style="font-weight:700;">{{ a.get_label_display }}</span>
+            {% if a.is_default %}<span class="badge badge-active" style="margin-left:8px;">VARSAYILAN</span>{% endif %}
+            <p style="margin-top:6px;font-size:14px;color:var(--fg-2);">
+              {{ a.neighborhood }}{% if a.neighborhood %}, {% endif %}{{ a.district }}
+              {% if a.street %}<br>{{ a.street }} {{ a.building_no }}{% if a.apartment_no %} / {{ a.apartment_no }}{% endif %}{% endif %}
+            </p>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:12px;">
+          <a href="{% url 'accounts:address_update' a.pk %}" class="btn btn-outline btn-sm">Düzenle</a>
+          <form method="post" action="{% url 'accounts:address_delete' a.pk %}" onsubmit="return confirm('Bu adresi silmek istediğine emin misin?');">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-ghost btn-sm">Sil</button>
+          </form>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

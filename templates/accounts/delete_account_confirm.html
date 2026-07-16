@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Hesabı Sil — Ustam{% endblock %}
+{% block content %}
+<div class="container center" style="max-width:440px;padding-top:64px;padding-bottom:64px;">
+  <div style="width:56px;height:56px;border-radius:50%;background:var(--color-error-subtle);color:var(--color-error);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:24px;">⚠️</div>
+  <h1 style="font-size:20px;">Hesabını silmek istediğine emin misin?</h1>
+  <p style="margin-top:10px;color:var(--fg-2);font-size:14px;">
+    Bu işlem geri alınamaz. Tüm ilanların, tekliflerin ve mesajların kalıcı olarak silinir.
+  </p>
+  <form method="post" style="margin-top:24px;display:flex;gap:10px;justify-content:center;">
+    {% csrf_token %}
+    <a href="{% url 'accounts:edit_profile' %}" class="btn btn-outline">Vazgeç</a>
+    <button type="submit" class="btn btn-danger">Evet, Hesabımı Sil</button>
+  </form>
+</div>
+{% endblock %}

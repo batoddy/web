@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Profilim — Ustam{% endblock %}
+{% block content %}
+<div class="container" style="max-width:560px;padding-top:48px;padding-bottom:64px;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+    <div style="width:52px;height:52px;border-radius:50%;background:var(--color-slate-900);color:white;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;">
+      {{ user.display_name|first|upper }}
+    </div>
+    <div>
+      <div style="font-weight:700;font-size:16px;">{{ user.display_name }}</div>
+      <div style="font-size:13px;color:var(--fg-2);">{{ user.get_role_display }}</div>
+    </div>
+  </div>
+
+  <div class="stack" style="gap:8px;">
+    <a href="{% url 'accounts:edit_profile' %}" class="list-row">Profili Düzenle</a>
+    {% if user.is_customer %}
+      <a href="{% url 'accounts:address_list' %}" class="list-row">Adreslerim</a>
+    {% endif %}
+    {% if user.is_provider %}
+      <a href="{% url 'accounts:provider_categories' %}" class="list-row">Hizmet Kategorilerim</a>
+      <a href="{% url 'accounts:provider_areas' %}" class="list-row">Hizmet Bölgelerim</a>
+    {% endif %}
+    <a href="{% url 'accounts:security' %}" class="list-row">Güvenlik</a>
+  </div>
+
+  <form method="post" action="{% url 'accounts:logout' %}" style="margin-top:20px;">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-outline btn-full">Çıkış Yap</button>
+  </form>
+</div>
+{% endblock %}
